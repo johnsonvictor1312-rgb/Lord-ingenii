@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LORD INGENII | Academic Brainstormer</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f4f9;
+  color: #17243b;
+}
+header {
+  background: #17243b;
+  color: white;
+  padding: 25px 20px;
+}
+header h1 { margin: 0 0 7px; }
+header p { color: #bdc9da; margin: 0; }
+main {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #17243b0d;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.stat {
+  background: #edf2fa;
+  padding: 17px;
+  border-radius: 10px;
+}
+.stat strong {
+  display: block;
+  font-size: 27px;
+  margin-top: 7px;
+}
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+}
+select, button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+select {
+  border: 1px solid #ccd4e0;
+  background: white;
+}
+button {
+  border: none;
+  background: #173b70;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+button:disabled { opacity: .5; }
+.stop { background: #b42318; }
+#status { font-weight: bold; color: #b7791f; }
+#timer { font-size: 35px; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; }
+td, th {
+  padding: 12px 6px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+footer {
+  text-align: center;
+  color: #778398;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>♟ LORD INGENII</h1>
+  <p>Academic Intelligence & Brainstorming System</p>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>Admin Dashboard</h2>
+  <p>Welcome to your academic competition headquarters.</p>
+  <div class="stats">
+    <div class="stat">
+      Target Members
+      <strong>500</strong>
+    </div>
+    <div class="stat">
+      Session Status
+      <strong id="overview">Inactive</strong>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Start Brainstorming</h2>
+
+  <label for="subject">Select Subject</label>
+  <select id="subject">
+    <option>CHM 101</option>
+    <option>PHY 101</option>
+    <option>BIO 101</option>
+    <option>MTH 101</option>
+    <option>GST</option>
+    <option>GENERAL KNOWLEDGE</option>
+  </select>
+
+  <label for="difficulty">Question Difficulty</label>
+  <select id="difficulty">
+    <option>Mixed</option>
+    <option>Easy</option>
+    <option>Moderate</option>
+    <option>Hard</option>
+    <option>Extremely Hard</option>
+  </select>
+
+  <label>Answer Time</label>
+  <select id="duration">
+    <option value="30">30 seconds</option>
+  </select>
+
+  <button id="start" onclick="startSession()">
+    START SESSION
+  </button>
+
+  <button id="stop" class="stop" onclick="stopSession()" disabled>
+    END SESSION
+  </button>
+</section>
+
+<section class="card">
+  <h2>Live Session Monitor</h2>
+  <p id="status">No active brainstorming session.</p>
+  <p id="sessionInfo">Waiting for administrator command.</p>
+  <div id="timer">00:30</div>
+</section>
+
+<section class="card">
+  <h2>Leaderboard</h2>
+  <p>Student rankings will appear here when the scoring database is connected.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Position</th>
+        <th>Student</th>
+        <th>Points</th>
+      </tr>
+    </thead>
+    <tbody id="leaderboard">
+      <tr><td colspan="3">No scores recorded yet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  LORD INGENII © 2026 | Think. Reason. Excel.
+</footer>
+
+<script>
+let countdown;
+let remaining = 30;
+
+function startSession() {
+  if (countdown) return;
+
+  const subject = document.getElementById("subject").value;
+  const difficulty = document.getElementById("difficulty").value;
+
+  remaining = 30;
+
+  document.getElementById("status").textContent =
+    "SESSION ACTIVE";
+
+  document.getElementById("overview").textContent =
+    "Active";
+
+  document.getElementById("sessionInfo").textContent =
+    subject + " | " + difficulty + " | 30 seconds";
+
+  document.getElementById("start").disabled = true;
+  document.getElementById("stop").disabled = false;
+
+  updateTimer();
+
+  countdown = setInterval(() => {
+    remaining--;
+    updateTimer();
+
+    if (remaining <= 0) {
+      stopSession("Time expired. Session closed.");
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  document.getElementById("timer").textContent =
+    "00:" + String(remaining).padStart(2, "0");
+}
+
+function stopSession(message = "Session ended by administrator.") {
+  clearInterval(countdown);
+  countdown = null;
+
+  document.getElementById("status").textContent =
+    "SESSION CLOSED";
+
+  document.getElementById("overview").textContent =
+    "Inactive";
+
+  document.getElementById("sessionInfo").textContent = message;
+
+  document.getElementById("start").disabled = false;
+  document.getElementById("stop").disabled = true;
+
+  remaining = 30;
+  updateTimer();
+}
+</script>
+
+</body>
+</html>
